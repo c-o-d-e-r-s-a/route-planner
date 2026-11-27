@@ -9,7 +9,7 @@ class UnknownCityError(GraphError):
     """Raised when one or both requested cities do not exist in the graph."""
 
     def __init__ (self, origin: str = None, destination: str = None):
-        
+
         self.origin = origin
         self.destination = destination
 
@@ -25,17 +25,25 @@ class UnknownCityError(GraphError):
         super().__init__(message)
 
 class NoPathError(GraphError):
+    """Raised when valid origin and destination cities have no connecting path."""
     pass
 
 def dijkstra(start:str, end:str, graph:dict):
-    #Dijkstra Implementation
+
+    """Find the shortest path and total distance between two cities.
+
+    Assumptions:
+        - Every airport/city in the network appears as a key in `graph`.
+        - All edge weights are non-negative numbers.
+        - `graph` maps each city to a list of `(neighbor, weight)` tuples.
+    """
 
     if start not in graph and end not in graph:
-        raise UnknownCity(3, start = start, end = end)
+        raise UnknownCityError(origin=start, destination=end)
     elif start not in graph:
-        raise UnknownCity(1, start = start)
+        raise UnknownCityError(origin=start)
     elif end not in graph:
-        raise UnknownCity(2, end = end)
+        raise UnknownCityError(destination=end)
 
     if start == end:
         return 0, [start]
