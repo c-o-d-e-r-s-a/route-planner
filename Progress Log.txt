@@ -29,3 +29,14 @@ Stuck on: nothing right now
 Decisions made (and why):
 - Turned on STRICT in both tables in Schema to keep data type consistent
 Next step: Write python script to handle data from db and implement dijkstra
+
+Date: Nov 26, 2026
+Milestone / branch: M2 (Dijkstra), feature/dijkstra
+Done: Implemented dijkstra() in graph.py and 10 unit tests in tests/test_graph.py, all passing. Added GraphError, UnknownCityError, and NoPathError. The function raises them and the CLI will handle them. Removed the redundant no-path shortcut.
+Stuck on: nothing right now
+Decisions made (and why):
+- dijkstra() returns (distance, path list). A list gives the CLI more flexibility in how it displays the path.
+- GraphError is the parent. UnknownCityError and NoPathError extend it, so the CLI can catch both at once or each separately.
+- UnknownCityError stores the missing city in origin and destination fields. This avoids three subclasses and avoids numeric codes, and tests and the CLI can read the fields.
+- Tie rule: strict < keeps the first path found. Unknown cities are checked before same-city. Same city returns (0, [city]).
+Next step: In db.py, build the graph dict from SQLite. Every airport gets a key (empty list if it has no routes) and each route is added in both directions. Test against ":memory:" with foreign keys on for each connection.
