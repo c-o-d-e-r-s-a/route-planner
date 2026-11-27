@@ -1,5 +1,32 @@
 import heapq
 
+"""Base exception for errors raised by graph routing operations."""
+class GraphError(Exception):
+    pass
+
+class UnknownCityError(GraphError):
+
+    """Raised when one or both requested cities do not exist in the graph."""
+
+    def __init__ (self, origin: str = None, destination: str = None):
+        
+        self.origin = origin
+        self.destination = destination
+
+        if origin and destination:
+            message = f"Unknown origin and destination cities: {origin}, {destination}"
+        elif origin:
+            message = f"Unknown origin city: {origin}"
+        elif destination:
+            message = f"Unknown destination city: {destination}"
+        else:
+            message = "Unknown city"
+
+        super().__init__(message)
+
+class NoPathError(GraphError):
+    pass
+
 def dijkstra(start:str, end:str, graph:dict):
     #Dijkstra Implementation
 
@@ -9,14 +36,9 @@ def dijkstra(start:str, end:str, graph:dict):
         raise UnknownCity(1, start = start)
     elif end not in graph:
         raise UnknownCity(2, end = end)
-    else:
-        pass
 
     if start == end:
         return 0, [start]
-
-    if graph[start] == [] or graph[end] == []:
-        raise NoPath(f"No path between {start} and {end}")
 
     distances = {}
     parents = {}
@@ -69,23 +91,3 @@ def dijkstra(start:str, end:str, graph:dict):
 
     #Returning the distance to target and the path
     return distances[end], path
-
-class CLIInputError(Exception):
-    pass
-
-class UnknownCity(CLIInputError):
-    def __init__ (self, code: int, start: str = None, end: str = None):
-        self.code = code
-        if code == 1:
-            self.error = f"Unknown Origin City: {start}"
-        elif code == 2:
-            self.error = f"Unknown Destination City: {end}"
-        elif code == 3:
-            self.error = f"Unknown Origin and Destination Cities: {start}, {end}"
-        else:
-            raise ValueError("Invalid UnknownCity Code")
-        
-        super().__init__(self.error)
-
-class NoPath(CLIInputError):
-    pass
