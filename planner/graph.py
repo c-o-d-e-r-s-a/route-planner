@@ -1,7 +1,7 @@
 import heapq
 
-"""Base exception for errors raised by graph routing operations."""
 class GraphError(Exception):
+    """Base exception for errors raised by graph routing operations."""
     pass
 
 class UnknownCityError(GraphError):
@@ -85,7 +85,7 @@ def dijkstra(start:str, end:str, graph:dict):
                     heapq.heappush(priority_queue, (new_distance, neighbor))
 
     if distances[end] == float('inf'):
-        raise NoPath(f"No path between {start} and {end}")
+        raise NoPathError(f"No path between {start} and {end}")
 
     #Constucting the path 
     path = [end]
