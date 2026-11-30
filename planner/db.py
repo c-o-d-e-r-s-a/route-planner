@@ -44,6 +44,7 @@ def load_graph(conn: sqlite3.Connection) -> dict[str, list[tuple[str, int]]]:
         FROM routes
         JOIN airports AS origin ON origin.id = routes.origin_airport_id
         JOIN airports AS destination ON destination.id = routes.destination_airport_id
+        ORDER BY origin_code, destination_code
         """
     )
 
