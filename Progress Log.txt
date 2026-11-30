@@ -40,3 +40,13 @@ Decisions made (and why):
 - UnknownCityError stores the missing city in origin and destination fields. This avoids three subclasses and avoids numeric codes, and tests and the CLI can read the fields.
 - Tie rule: strict < keeps the first path found. Unknown cities are checked before same-city. Same city returns (0, [city]).
 Next step: In db.py, build the graph dict from SQLite. Every airport gets a key (empty list if it has no routes) and each route is added in both directions. Test against ":memory:" with foreign keys on for each connection.
+
+Date: Nov 29-30, 2026
+Milestone / branch: M2, feature/dijkstra
+Done: db.py with connect, init_db, load_graph. In-memory test for load_graph. Query for every route in both directions. Removed old dijkstra.py.
+Stuck on: nothing
+Decisions made (and why):
+- connect() is the single place that turns foreign keys on, since SQLite needs it per connection.
+- load_graph gives every airport a key, so isolated airports like SFO are empty lists, not unknown cities.
+- Each route is stored once and added in both directions when loading.
+Next step: start the CLI (M3).
