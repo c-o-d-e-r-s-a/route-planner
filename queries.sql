@@ -60,21 +60,21 @@ SELECT
 --Query to get every route with the distance
 
 SELECT
-    origin.code AS origin_code,
-    destination.code AS destination_code,
+    from_airport.code AS origin_code,
+    to_airport.code AS destination_code,
     routes.distance_km
 FROM routes
-JOIN airports AS origin ON origin.id = routes.origin_airport_id
-JOIN airports AS destination ON destination.id = routes.destination_airport_id
+JOIN airports AS from_airport ON from_airport.id = routes.origin_airport_id
+JOIN airports AS to_airport ON to_airport.id = routes.destination_airport_id
 
 UNION ALL
 
 SELECT
-    origin.code AS origin_code,
-    destination.code AS destination_code,
+    from_airport.code AS origin_code,
+    to_airport.code AS destination_code,
     routes.distance_km
 FROM routes
-JOIN airports AS origin ON origin.id = routes.destination_airport_id
-JOIN airports AS destination ON destination.id = routes.origin_airport_id
+JOIN airports AS from_airport ON from_airport.id = routes.destination_airport_id
+JOIN airports AS to_airport ON to_airport.id = routes.origin_airport_id
 
 ORDER BY origin_code, destination_code;
