@@ -12,8 +12,8 @@ SELECT
   destination.code,
   routes.distance_km
 FROM routes
-JOIN airports origin ON origin.id = routes.origin_airport_id
-JOIN airports destination ON destination.id = routes.destination_airport_id;
+JOIN airports AS origin ON origin.id = routes.origin_airport_id
+JOIN airports AS destination ON destination.id = routes.destination_airport_id;
 
 --Query to get connection count per city. How many routes each airport has
 SELECT 
@@ -32,15 +32,15 @@ GROUP BY airports.code;
 WITH all_connections AS (
     SELECT origin.code AS airport_code, destination.code AS neighbor_code
     FROM routes
-    JOIN airports origin ON origin.id = routes.origin_airport_id
-    JOIN airports destination ON destination.id = routes.destination_airport_id
+    JOIN airports AS origin ON origin.id = routes.origin_airport_id
+    JOIN airports AS destination ON destination.id = routes.destination_airport_id
     
     UNION
     
     SELECT destination.code AS airport_code, origin.code AS neighbor_code
     FROM routes
-    JOIN airports origin ON origin.id = routes.origin_airport_id
-    JOIN airports destination ON destination.id = routes.destination_airport_id
+    JOIN airports AS origin ON origin.id = routes.origin_airport_id
+    JOIN airports AS destination ON destination.id = routes.destination_airport_id
 )
 SELECT 
     airport_code,
@@ -53,6 +53,28 @@ SELECT
     origin.code,
     destination.code
     FROM routes
-    JOIN airports origin on origin.id = routes.origin_airport_id
-    JOIN airports destination on destination.id = routes.destination_airport_id
+    JOIN airports AS origin ON origin.id = routes.origin_airport_id
+    JOIN airports AS destination ON destination.id = routes.destination_airport_id
     WHERE routes.distance_km > 800;
+
+--Query to get every route with the distance
+
+SELECT
+    origin.code AS origin_code,
+    destination.code AS destination_code,
+    routes.distance_km
+FROM routes
+JOIN airports AS origin ON origin.id = routes.origin_airport_id
+JOIN airports AS destination ON destination.id = routes.destination_airport_id
+
+UNION ALL
+
+SELECT
+    origin.code AS origin_code,
+    destination.code AS destination_code,
+    routes.distance_km
+FROM routes
+JOIN airports AS origin ON origin.id = routes.destination_airport_id
+JOIN airports AS destination ON destination.id = routes.origin_airport_id
+
+ORDER BY origin_code, destination_code;
